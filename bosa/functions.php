@@ -237,6 +237,7 @@ function bosa_scripts() {
 		array(
 			'id'     => 'slick',
 			'url'    => get_template_directory_uri() . '/assets/slick/slick.min.js',
+			'ver'    => '1.7.1',
 			'footer' => true
 		),
 		array(
@@ -267,6 +268,7 @@ function bosa_scripts() {
 		array(
 			'id'     => 'bosa-custom',
 			'url'    => get_template_directory_uri() . '/assets/js/custom.min.js',
+			'ver'    => '1.7.1',
 			'footer' => true
 		)
 	);
@@ -324,7 +326,7 @@ add_action( 'wp_enqueue_scripts', 'bosa_scripts' );
 */
 function bosa_add_scripts( $scripts ){
 	foreach ( $scripts as $key => $value ) {
-		wp_enqueue_script( $value['id'] , $value['url'] , array( 'jquery', 'jquery-masonry' ), 0.8, $value['footer'] );
+		wp_enqueue_script( $value['id'] , $value['url'] , array( 'jquery', 'jquery-masonry' ), isset( $value['ver'] ) ? $value['ver'] : 0.8, $value['footer'] );
 	}
 }
 

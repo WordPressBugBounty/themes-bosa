@@ -4,7 +4,7 @@ Tags: blog, portfolio, news, grid-Layout, one-column, two-columns, three-columns
 Requires at least: 5.0
 Requires PHP: 5.6
 Tested up to: 7.1
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ Bosa is a fast, lightweight multipurpose WordPress theme built for Elementor and
 Bosa includes support for WooCommerce, Elementor, Breadcrumb NavXT and Contact Form 7.
 
 == Changelog ==
+
+= 1.7.1 =
+* Security: fixed a stored XSS issue in sliders.
 
 = 1.7.0 =
 * Getting started now installs only the required plugins.

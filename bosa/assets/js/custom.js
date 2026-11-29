@@ -189,9 +189,24 @@ jQuery( document ).ready( function() {
   });
 
   /**
+  * Sliders are initialised only inside the theme's own markup. Sliders found
+  * in content that users can write (posts, comments, widgets) are skipped, and
+  * the data-slick attribute is removed so Slick never reads options from it.
+  */
+  var bosaUserContent = '.entry-content, .comment-content, .comment-body, .comments-area, .widget, .textwidget, .wp-block-latest-comments';
+  function bosaThemeSliders( wrapSelector, sliderSelector ) {
+    return $( wrapSelector ).find( sliderSelector ).filter( function() {
+      return ! $( this ).closest( bosaUserContent ).length;
+    }).removeAttr( 'data-slick' ).removeData( 'slick' );
+  }
+
+  /**
   * Header image slider
   */
-  $( '.header-image-slider' ).slick({
+  bosaThemeSliders( '.header-image-wrap', '.header-image-slider' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.header-image-wrap' );
+    $slider.slick({
       dots: true,
       arrows: true,
       adaptiveHeight: false,
@@ -201,12 +216,13 @@ jQuery( document ).ready( function() {
       autoplay: BOSA.header_image_slider.autoplay,
       autoplaySpeed: BOSA.header_image_slider.autoplaySpeed,
       infinite: true,
-      prevArrow: $( '.header-slider-prev' ),
-      nextArrow: $( '.header-slider-next' ),
+      prevArrow: $wrap.find( '.header-slider-prev' ),
+      nextArrow: $wrap.find( '.header-slider-next' ),
       rows: 0,
-      appendDots: $( '.header-slider-dots' ),
+      appendDots: $wrap.find( '.header-slider-dots' ),
     });
-  $( '.header-image-slider' ).attr( 'dir', 'ltr' );
+    $slider.attr( 'dir', 'ltr' );
+  });
 
   /**
   * Slick navigation
@@ -245,7 +261,10 @@ jQuery( document ).ready( function() {
   /**
   * Main posts slider
   */
-  $( '.main-slider' ).slick({
+  bosaThemeSliders( '.main-slider-wrap', '.main-slider' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.main-slider-wrap' );
+    $slider.slick({
       dots: true,
       arrows: true,
       adaptiveHeight: false,
@@ -255,17 +274,21 @@ jQuery( document ).ready( function() {
       autoplay: BOSA.main_slider.autoplay,
       autoplaySpeed: BOSA.main_slider.autoplaySpeed,
       infinite: true,
-      prevArrow: $( '.main-slider-prev' ),
-      nextArrow: $( '.main-slider-next' ),
+      prevArrow: $wrap.find( '.main-slider-prev' ),
+      nextArrow: $wrap.find( '.main-slider-next' ),
       rows: 0,
-      appendDots: $( '.main-slider-dots' ),
+      appendDots: $wrap.find( '.main-slider-dots' ),
     });
-  $( '.main-slider' ).attr( 'dir', 'ltr' );
+    $slider.attr( 'dir', 'ltr' );
+  });
 
   /**
    * Highlight posts slider
    */
-  $( '.highlight-post-slider' ).slick({
+  bosaThemeSliders( '.section-highlight-post', '.highlight-post-slider' ).each( function() {
+    var $slider = $( this ),
+      $wrap = $slider.closest( '.section-highlight-post' );
+    $slider.slick({
       arrows: true,
       dots: true,
       slidesToShow: BOSA.home_highlight_posts.slidesToShow,
@@ -275,9 +298,9 @@ jQuery( document ).ready( function() {
       autoplaySpeed: BOSA.home_highlight_posts.autoplaySpeed,
       infinite: false,
       rows: 0,
-      prevArrow: $( '.highlight-posts-prev' ),
-      nextArrow: $( '.highlight-posts-next' ),
-      appendDots: $( '.highlight-posts-dots' ),
+      prevArrow: $wrap.find( '.highlight-posts-prev' ),
+      nextArrow: $wrap.find( '.highlight-posts-next' ),
+      appendDots: $wrap.find( '.highlight-posts-dots' ),
       responsive: [
         {
           breakpoint: 1023,
@@ -302,7 +325,8 @@ jQuery( document ).ready( function() {
         }
       ]
     });
-  $( '.highlight-post-slider' ).attr( 'dir', 'ltr' );
+    $slider.attr( 'dir', 'ltr' );
+  });
 
   /**
   * Sticky sidebar
